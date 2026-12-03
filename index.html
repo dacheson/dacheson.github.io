@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Acheson — Software Engineer</title>
+<meta name="description" content="Frontend platform and developer-tooling engineer. Design systems, rendering performance, accessibility, and the tooling and measurement around AI-assisted development.">
+<meta name="theme-color" content="#0c0e12">
+<meta property="og:title" content="David Acheson — Software Engineer">
+<meta property="og:description" content="Frontend platform, design systems and developer tooling.">
+<meta property="og:type" content="profile">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <header class="rail">
+    <div class="rail-inner">
+      <div>
+        <h1 class="name">David Acheson</h1>
+        <p class="role">Frontend Platform &amp; Developer Tooling</p>
+        <p class="tagline">
+          I build the platform other teams work on, and the measurement that shows whether it
+          worked.
+        </p>
+        <p class="place">Greater Seattle, WA</p>
+
+        <nav class="rail-nav" aria-label="Sections">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#live">Live</a></li>
+            <li><a href="#work">Selected work</a></li>
+            <li><a href="#toolkit">Toolkit</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <ul class="links">
+        <li><a href="mailto:d.c.acheson@gmail.com">Email</a></li>
+        <li><a href="https://linkedin.com/in/david-acheson">LinkedIn</a></li>
+        <li><a href="https://github.com/dacheson">GitHub</a></li>
+        <li><a href="https://www.npmjs.com/package/@dcacheson/spotter">npm</a></li>
+        <li><a href="https://watchpile.io/demo">WatchPile</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="column">
+
+    <section class="band prose lede" id="about">
+      <h2 class="band-head">About</h2>
+      <p>
+        I'm a frontend engineer. Fourteen years in enterprise productivity software, nine of them
+        in React and TypeScript, most recently setting technical direction across five to six
+        teams in two geographies without managing any of them.
+      </p>
+      <p>
+        What I'm best at is the shared layer. Component libraries other teams build on, grids and
+        tables that stay quick once the data gets big, accessibility designed in rather than
+        retrofitted afterwards. For the last two years that has also meant the tooling around
+        AI-assisted development, and the measurement to tell whether any of it is working.
+      </p>
+      <p>
+        Before any of this I was a dairy farmer in Ireland. Somewhere north of a million milkings,
+        which is where I learned that anything you do twice a day either gets fixed properly or
+        slowly ruins your life. I came to computer science late and it has mostly felt like the
+        same job: watch what people actually do, then take the friction out of it.
+      </p>
+      <p>
+        Outside work I do improv, and I'll go and see almost any comedian passing through
+        Seattle. I share a desk with a cat called Fondue, who doesn't respect it.
+      </p>
+    </section>
+
+    <section class="band" id="live">
+      <h2 class="band-head">Live</h2>
+
+      <div class="demo">
+        <div class="demo-bar">
+          <span class="label">Virtualized grid — 5,000 rows</span>
+          <span class="stats">
+            <span>rows <b id="st-rows">5,000</b></span>
+            <span>in the DOM <b id="st-nodes">0</b></span>
+            <span><b id="st-fps">60</b> fps</span>
+          </span>
+        </div>
+
+        <div class="vhead" aria-hidden="true">
+          <span class="n">#</span><span class="t">Task</span><span class="o">Owner</span>
+          <span class="s">Status</span><span class="p">Progress</span>
+        </div>
+
+        <div class="vport" id="vport" tabindex="0" role="region"
+             aria-label="Scrollable demonstration of a virtualized grid containing five thousand rows">
+          <div class="vspacer" id="vspacer"></div>
+        </div>
+      </div>
+
+      <p class="demo-caption">
+        Scroll it. Five thousand rows, six columns, and never more than about thirty row elements in
+        the document at once. The rest don't exist until you reach them. Same pattern as the
+        grid further down, rebuilt from scratch for this page.
+      </p>
+    </section>
+
+    <section class="band" id="work">
+      <h2 class="band-head">Selected work</h2>
+
+      
+
+      <p class="lead-in">
+        Most of this started as an argument I'd to win, usually with someone more senior, and
+        in one case after losing it first.
+      </p>
+
+      <ul class="entries">
+
+        <li><a class="entry reveal" href="case-studies/spotter.html">
+          <p class="when"><span class="who">Independent</span><span class="yrs">2026 · on npm</span></p>
+          <div class="body">
+            <h3>Spotter: visual-regression coverage a coding agent can be held to <span class="arrow">↗</span></h3>
+            <p>
+              A CLI that discovers UX scenarios in a frontend codebase by static analysis and
+              generates Playwright visual-regression coverage for them. Deterministic execution underneath. An LLM is used only where static analysis can't reach,
+              and its output is schema-validated and deduplicated against what the static pass
+              already found. Installable from npm, source on GitHub.
+            </p>
+            <ul class="pills">
+              <li>TypeScript</li><li>AST analysis</li><li>Playwright</li><li>Node</li><li>Published</li>
+            </ul>
+          </div>
+        </a></li>
+
+        <li><a class="entry reveal" href="https://watchpile.io/demo">
+          <p class="when"><span class="who">Independent</span><span class="yrs">2026 · live</span></p>
+          <div class="body">
+            <h3>WatchPile — an offline-first media tracker, built solo <span class="arrow">↗</span></h3>
+            <p>
+              A movie and TV tracking PWA built on SQLite over OPFS, so the library lives on the device
+              and works offline and the sync happens behind you rather than in front of you. I set
+              the architecture and drove the build through an agent-led workflow, directing agents
+              rather than hand-writing the implementation. The link opens a demo on sample data,
+              no sign-up.
+            </p>
+            <ul class="pills">
+              <li>React</li><li>SQLite / OPFS</li><li>Service workers</li><li>Offline-first</li><li>Agent-led build</li>
+            </ul>
+          </div>
+        </a></li>
+
+        <li><div class="entry reveal">
+          <p class="when"><span class="who">Productivity software</span><span class="yrs">2017–2018</span></p>
+          <div class="body">
+            <h3>Rebuilding a frontend, and teaching atomic design to six teams</h3>
+            <p>
+              One of three to four engineers who rebuilt a product's web frontend on an entirely new
+              stack — the same product to users, a substantially better one underneath — then
+              onboarded every other team onto it. I chose React over the alternatives and Flux over
+              Redux, and three shipping products were built on those calls. I taught atomic design
+              as the component methodology and made accessibility-first component design the
+              default rather than a retrofit, across roughly six engineering teams, seven designers
+              and a product group of twelve.
+            </p>
+            <ul class="pills">
+              <li>React</li><li>Flux</li><li>Atomic design</li><li>Component library</li><li>Accessibility-first</li>
+            </ul>
+          </div>
+        </div></li>
+
+        <li><a class="entry reveal" href="case-studies/shared-grid.html">
+          <p class="when"><span class="who">Productivity software</span><span class="yrs">2018–2020</span></p>
+          <div class="body">
+            <h3>A data grid three other product teams adopted <span class="arrow">↗</span></h3>
+            <p>
+              I argued a commercial grid control wouldn't hold our core scenarios, lost that
+              argument to a more senior architect, and then made the decision resolvable by evidence
+              instead of seniority: a time-boxed, three-way bakeoff on the largest realistic
+              dataset. The internal prototype won on measurement. Then I'd to build it — and keep
+              building it, as three other product teams took it on and a distribution repo grew up
+              around it.
+            </p>
+            <ul class="pills">
+              <li>React</li><li>TypeScript</li><li>Virtualization</li><li>Build vs buy</li><li>Shared component</li>
+            </ul>
+          </div>
+        </a></li>
+
+        <li><a class="entry reveal" href="case-studies/ai-code-review-evals.html">
+          <p class="when"><span class="who">Productivity software</span><span class="yrs">2025–2026</span></p>
+          <div class="body">
+            <h3>Making an AI code reviewer's quality measurable <span class="arrow">↗</span></h3>
+            <p>
+              We had an agent reviewing pull requests and no way to say whether it helped — both
+              sides of the argument were working from anecdote. I built the evaluation harness that
+              turned reviewer quality into a number that moves when you change something: datasets,
+              fixtures, expected results and per-model output runs. I also wrote the shared review
+              rules the humans and the agents both work from, so the standard had one definition
+              instead of two.
+            </p>
+            <ul class="pills">
+              <li>LLM evaluation</li><li>Agent skills</li><li>Prompt contracts</li><li>TypeScript</li>
+            </ul>
+          </div>
+        </a></li>
+
+        <li><a class="entry reveal" href="case-studies/accessibility.html">
+          <p class="when"><span class="who">Productivity software</span><span class="yrs">2018–2026</span></p>
+          <div class="body">
+            <h3>Eight years owning accessibility, then moving it upstream <span class="arrow">↗</span></h3>
+            <p>
+              I spent years fixing the same classes of accessibility bug, which made me good at fixing
+              accessibility bugs. The change that mattered was getting the design team to produce
+              every mockup at 200% zoom, so one whole class stopped being created. It was cheaper
+              for them too, which is why they agreed to it.
+            </p>
+            <ul class="pills">
+              <li>WCAG</li><li>ARIA</li><li>Screen readers</li><li>Design partnership</li>
+            </ul>
+          </div>
+        </a></li>
+
+      </ul>
+
+      <p class="redaction">
+        Company names are off the employer work here. Happy to talk through any of it.
+      </p>
+    </section>
+
+    <section class="band" id="toolkit">
+      <h2 class="band-head">Toolkit</h2>
+      <div class="toolkit">
+
+        <div class="group reveal">
+          <h3>Frontend and design systems</h3>
+          <p>
+            React and TypeScript, nine and twelve years respectively. CSS, theming across light,
+            dark and high-contrast, responsive layout. Shared component libraries, atomic design,
+            Storybook. Figma — editing designs, not only consuming handoff.
+          </p>
+        </div>
+
+        <div class="group reveal">
+          <h3>Accessibility and performance</h3>
+          <p>
+            WCAG and ARIA, keyboard and focus management, screen-reader semantics, 200% zoom.
+            Rendering performance and virtualization. Playwright and Jest, including
+            visual-regression and snapshot testing.
+          </p>
+        </div>
+
+        <div class="group reveal">
+          <h3>Agents, tooling and measurement</h3>
+          <p>
+            Agent orchestration, prompt contracts, reusable agent skills, and LLM evaluation
+            harnesses. The Figma MCP server in the coding loop. CI guardrails that block a defect
+            class outright. Node, and SQLite including OPFS in the browser.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="page">
+      <p>
+        Spotter is at <a href="https://github.com/dacheson/spotter">github.com/dacheson/spotter</a>.
+        Everything else I've put out is on
+        <a href="https://github.com/dacheson">my GitHub profile</a>.
+      </p>
+      
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var reduced = window.matchMedia &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ------------------------------------------------ rail section tracking */
+  (function () {
+    var links = document.querySelectorAll('.rail-nav a[href^="#"]');
+    if (!links.length || !('IntersectionObserver' in window)) return;
+
+    var byId = {}, seen = {};
+    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen[e.target.id] = e.intersectionRatio; });
+      var best = null, bestRatio = 0;
+      Object.keys(seen).forEach(function (id) {
+        if (seen[id] > bestRatio) { bestRatio = seen[id]; best = id; }
+      });
+      links.forEach(function (a) { a.classList.remove('current'); });
+      if (best && byId[best]) byId[best].classList.add('current');
+    }, { threshold: [0, 0.15, 0.4, 0.75, 1], rootMargin: '-10% 0px -45% 0px' });
+
+    Object.keys(byId).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  }());
+
+  /* ------------------------------------------------------- scroll reveals */
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!items.length) return;
+    if (reduced || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('shown'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e, i) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        setTimeout(function () { el.classList.add('shown'); }, i * 70);
+        io.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  }());
+
+  /* ---------------------------------------------------- the virtual grid */
+  (function () {
+    var port = document.getElementById('vport');
+    var spacer = document.getElementById('vspacer');
+    if (!port || !spacer) return;
+
+    var ROWS = 5000, H = 36, OVER = 6;
+
+    var VERBS = ['Migrate', 'Instrument', 'Refactor', 'Audit', 'Virtualize', 'Harden',
+                 'Deprecate', 'Benchmark', 'Document', 'Wire up', 'Cache', 'Untangle'];
+    var NOUNS = ['the token pipeline', 'the focus trap', 'the date picker', 'the grid header',
+                 'the theme switch', 'the eval harness', 'the release branch', 'the icon set',
+                 'the form layer', 'the CI gate', 'the service worker', 'the command menu',
+                 'the sync queue', 'the column resizer', 'the empty state'];
+    var OWNERS = ['A. Okafor', 'R. Lindqvist', 'M. Haddad', 'J. Whitfield', 'S. Nakamura',
+                  'P. Castellanos', 'E. Novak', 'T. Brennan'];
+    var STATUS = ['Queued', 'Active', 'Done'];
+
+    /* Deterministic, so the same row always reads the same on every scroll. */
+    function hash(n) {
+      n = (n ^ 61) ^ (n >>> 16);
+      n = n + (n << 3);
+      n = n ^ (n >>> 4);
+      n = Math.imul(n, 0x27d4eb2d);
+      return (n ^ (n >>> 15)) >>> 0;
+    }
+
+    var pool = [], rendered = { first: -1, last: -1 };
+
+    function take(i) {
+      var el = pool[i];
+      if (el) return el;
+      el = document.createElement('div');
+      el.className = 'vrow';
+      el.innerHTML = '<span class="n"></span><span class="t"></span><span class="o"></span>' +
+                     '<span class="s"></span><span class="p"><i></i></span>';
+      spacer.appendChild(el);
+      pool[i] = el;
+      return el;
+    }
+
+    function paint() {
+      var top = port.scrollTop;
+      var first = Math.max(0, Math.floor(top / H) - OVER);
+      var count = Math.ceil(port.clientHeight / H) + OVER * 2;
+      var last = Math.min(ROWS - 1, first + count);
+
+      if (first === rendered.first && last === rendered.last) return;
+      rendered.first = first; rendered.last = last;
+
+      var need = last - first + 1, i;
+      for (i = 0; i < need; i++) {
+        var idx = first + i;
+        var el = take(i);
+        var h = hash(idx), h2 = hash(idx + 0x9e37), h3 = hash(idx + 0x5f1d);
+        var st = h % 3;
+        el.style.transform = 'translateY(' + (idx * H) + 'px)';
+        el.children[0].textContent = idx + 1;
+        el.children[1].textContent =
+          VERBS[h2 % VERBS.length] + ' ' + NOUNS[h3 % NOUNS.length];
+        el.children[2].textContent = OWNERS[(h2 >>> 13) % OWNERS.length];
+        el.children[3].textContent = STATUS[st];
+        el.children[3].className = 's s' + st;
+        el.children[4].firstChild.style.width =
+          (st === 2 ? 100 : st === 0 ? 0 : 8 + (h3 % 85)) + '%';
+        el.style.display = '';
+      }
+      for (i = need; i < pool.length; i++) pool[i].style.display = 'none';
+
+      var nodes = document.getElementById('st-nodes');
+      if (nodes) nodes.textContent = need;
+    }
+
+    spacer.style.height = (ROWS * H) + 'px';
+
+    var ticking = false;
+    port.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; paint(); });
+    }, { passive: true });
+
+    window.addEventListener('resize', paint);
+    paint();
+
+    /* Frame rate, sampled only while the grid is actually on screen. */
+    var fpsEl = document.getElementById('st-fps');
+    if (fpsEl && 'IntersectionObserver' in window) {
+      var frames = 0, mark = performance.now(), running = false, raf = null, warm = false;
+
+      function tick(now) {
+        frames++;
+        if (now - mark >= 500) {
+          // Throw the first window away. It overlaps page load and parsing, so
+          // it reads far below the real rate, and a page arguing for rendering
+          // performance should not greet anyone with 1 fps.
+          if (warm) {
+            fpsEl.textContent = Math.min(120, Math.round(frames * 1000 / (now - mark)));
+          }
+          warm = true;
+          frames = 0; mark = now;
+        }
+        raf = requestAnimationFrame(tick);
+      }
+
+      new IntersectionObserver(function (es) {
+        var visible = es[0].isIntersecting;
+        if (visible && !running) {
+          running = true; frames = 0; mark = performance.now(); raf = requestAnimationFrame(tick);
+        } else if (!visible && running) {
+          running = false; warm = false; cancelAnimationFrame(raf);
+        }
+      }, { threshold: 0.2 }).observe(port);
+    }
+  }());
+}());
+</script>
+
+</body>
+</html>

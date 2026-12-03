@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making an AI code reviewer measurable — David Acheson</title>
+<meta name="description" content="An AI reviewer was running against our pull requests and nobody could say whether it helped. Building the evaluation harness that settled it.">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<main class="wrap">
+
+  <nav class="back"><a href="../index.html">← David Acheson</a></nav>
+
+  <article>
+
+    <h1>Making an AI code reviewer's quality measurable</h1>
+
+    <p class="standfirst">
+      We had an AI reviewer commenting on pull requests. Half the team remembered a good catch, half
+      remembered a noisy comment, and there was no way to settle it — which meant there was also no
+      way to improve it on purpose.
+    </p>
+
+    <dl class="factbox">
+      <dt>Where</dt><dd>Enterprise productivity software — web clients</dd>
+      <dt>When</dt><dd>2025–2026</dd>
+      <dt>Role</dt><dd>Individual contributor; built the harness, authored the shared review rules and the reviewer's skill definition</dd>
+      <dt>Outcome</dt><dd>Reviewer quality became a number that moved when the prompts changed, and models could be swapped on evidence</dd>
+    </dl>
+
+    <figure class="dgm">
+      <svg viewBox="0 0 640 314" role="img" aria-labelledby="dgm-ev">
+        <title id="dgm-ev">The measurement loop. Defects that escaped review become fixed eval cases. Shared review rules and the eval cases both feed the reviewer agent, which is run per candidate model and prompt. The result is a score against fixed cases, which feeds back into changing the rules and re-measuring.</title>
+        <defs><marker id="a-ev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arw" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ao-ev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arw on" d="M0,0 L10,5 L0,10 z"/></marker></defs><text class="tag" x="24" y="26">THE MEASUREMENT LOOP</text><rect class="box" x="24" y="38" width="236" height="52" rx="7"/><text class="lbl" x="38" y="62.0">Defects that escaped review</text><text class="sub" x="38" y="78.0">real ones, not synthetic</text><path class="flow" d="M260,64 H304" marker-end="url(#a-ev)"/><rect class="box" x="318" y="38" width="298" height="52" rx="7"/><text class="lbl" x="332" y="62.0">Eval cases</text><text class="sub" x="332" y="78.0">datasets, fixtures, expected results</text><path class="flow" d="M467,90 V124" marker-end="url(#a-ev)"/><rect class="box" x="24" y="126" width="236" height="52" rx="7"/><text class="lbl" x="38" y="150.0">Shared review rules</text><text class="sub" x="38" y="166.0">one artifact, under version control</text><path class="flow" d="M260,152 H304" marker-end="url(#a-ev)"/><rect class="box on" x="318" y="126" width="298" height="52" rx="7"/><text class="lbl" x="332" y="150.0">Reviewer agent</text><text class="sub" x="332" y="166.0">run per candidate model and prompt</text><path class="flow" d="M467,178 V206" marker-end="url(#a-ev)"/><rect class="box" x="318" y="208" width="298" height="48" rx="7"/><text class="lbl" x="332" y="230.0">A score against fixed cases</text><text class="sub" x="332" y="246.0">it moves when you change something</text><path class="flow on" d="M318,232 H142 V180" marker-end="url(#ao-ev)"/><text class="note" x="24" y="196">change, then</text><text class="note" x="24" y="210">re-measure</text><text class="note" x="24" y="282">Measures recall against escapes already known. It says much less about</text><text class="note" x="24" y="298">false positives, which is the cost reviewers actually feel.</text>
+      </svg>
+      <figcaption>Escaped defects become fixed cases. The agent runs against them per model and per prompt,
+        and the score is what the next change gets judged against.</figcaption>
+    </figure>
+
+
+    <h2>Everyone was arguing from anecdote</h2>
+
+    <p>
+      An AI code-review agent was already running against the team's pull requests. Opinion on
+      whether it was helping was split, and both sides were arguing from anecdote — someone
+      remembered it catching something real, someone else remembered it leaving a comment that wasted
+      a reviewer's afternoon.
+    </p>
+
+    <p>
+      That's a worse position than it looks. It isn't only that you can't win the argument; it's
+      that you can't change the thing deliberately. Every prompt edit is a guess, and you find out
+      whether it was an improvement by asking people how they feel about it a fortnight later.
+    </p>
+
+    <h2>Reviewer quality has no ground truth</h2>
+
+    <p>
+      Reviewer quality has no obvious ground truth. "Did it find a bug" is only answerable after the
+      bug is known, and the comments that cost the most are the plausible-but-wrong ones, which no
+      count of comments distinguishes from the good ones.
+    </p>
+
+    <p>
+      The second difficulty is that the thing under test keeps moving. The model changes underneath
+      you, the prompt changes, and the codebase changes. Any measurement that isn't repeatable
+      against a fixed set of cases decays into another anecdote.
+    </p>
+
+    <h2>The harness</h2>
+
+    <ul>
+      <li>
+        <strong>Built an evaluation harness around the reviewer</strong> — curated datasets, fixtures,
+        expected results, and per-model output runs, so the same cases could be run against any
+        candidate model or prompt and the results compared.
+      </li>
+      <li>
+        <strong>Drew the eval cases from real defects that had escaped review</strong>, rather than from
+        synthetic examples — concurrency faults, swallowed errors, and diffs that read correctly in
+        isolation and were wrong in context. Passing the harness therefore means catching things that genuinely got past a human, rather
+        than things a model is already good at.
+      </li>
+      <li>
+        <strong>Moved the reviewer's behaviour into one place the harness could exercise.</strong> I
+        authored the shared review rules and the reviewer's skill definition so that "what the
+        reviewer is supposed to do" was a single artifact under version control, instead of being
+        spread across prompts nobody owned.
+      </li>
+      <li>
+        <strong>Extended the same approach to a set of custom review skills</strong> that encode
+        tribal knowledge rather than general correctness: removing feature flags and change gates
+        safely, flagging dead code left behind by a deletion, placing new utilities in the right
+        location, and recognising recurring bad patterns so they could be blocked at review time
+        rather than re-explained.
+      </li>
+      <li>
+        <strong>Found and fixed a hole in the harness itself.</strong> The evals weren't running when
+        the files they covered changed, which meant a regression in the reviewer could land
+        unnoticed — a measurement system that silently stops measuring is worse than none, because you
+        trust it.
+      </li>
+    </ul>
+
+
+
+    <h2>What it proves, and what it doesn't</h2>
+
+    <p>
+      By construction: the harness is the verification. Reviewer quality became a score against a
+      fixed set of cases drawn from known escapes, so a prompt change or a model swap produced a
+      number that moved in a direction, and the direction was the argument.
+    </p>
+
+    <p>
+      The honest limit is worth stating. The harness measures recall against defects we already knew
+      about. It says much less about false positives, which is the cost that actually annoys
+      reviewers, and nothing about defect classes nobody on the team has shipped yet.
+    </p>
+
+    <h2>What changed</h2>
+
+    <ul>
+      <li>
+        Prompt and skill changes became testable rather than debatable, and models could be changed
+        without guessing whether the reviewer had got worse.
+      </li>
+      <li>
+        The reviewer stopped being the interesting part. The measurement is what we kept: models
+        changed underneath it constantly, and the harness is what let us swap them on evidence.
+      </li>
+      <li>
+        Separately, I hosted the org-wide code review and quality forum through this period, every
+        three weeks across two geographies. It was the venue through which the org moved to a
+        higher-throughput, AI-assisted development model with the quality bar intact, and where the
+        AI-specific concerns got raised and argued rather than discovered later.
+      </li>
+    </ul>
+
+    <h2>What I'd take to another team</h2>
+
+    <p>
+      Most teams putting AI into the development loop have the tool and not the measurement. If I
+      joined another team doing this, the first thing I'd build is the case set, pulled from
+      their own escaped defects rather than from a public benchmark. It's the part that survives
+      the model changing underneath you, and it takes an afternoon to start.
+    </p>
+
+  </article>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><a href="../index.html">← Back to all work</a></p>
+    <p>David Acheson · <a href="mailto:d.c.acheson@gmail.com">d.c.acheson@gmail.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

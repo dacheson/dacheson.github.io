@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A grid three other teams adopted — David Acheson</title>
+<meta name="description" content="Losing a build-versus-buy argument, settling it with a time-boxed bakeoff, and then having to build the thing I'd argued for.">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<main class="wrap">
+
+  <nav class="back"><a href="../index.html">← David Acheson</a></nav>
+
+  <article>
+
+    <h1>A grid component three other product teams adopted</h1>
+
+    <p class="standfirst">
+      I thought a commercial grid control wouldn't hold up on our core scenarios. I lost that
+      argument to a more senior architect. So I stopped arguing and proposed an experiment cheap
+      enough that nobody could refuse it.
+    </p>
+
+    <dl class="factbox">
+      <dt>Where</dt><dd>Enterprise productivity software — web clients</dd>
+      <dt>When</dt><dd>2018–2020</dd>
+      <dt>Role</dt><dd>Individual contributor; proposed the bakeoff, built the prototype and the production component</dd>
+      <dt>Outcome</dt><dd>Internal build shipped; adopted by three other product teams in the org; third-party licensing cost eliminated</dd>
+    </dl>
+
+    <figure class="dgm">
+      <svg viewBox="0 0 640 366" role="img" aria-labelledby="dgm-gr">
+        <title id="dgm-gr">Grid render path. A hierarchical task tree is flattened once into a uniform-height visible-rows array. The viewport indexes into that array on both the row and column axes. Cells are memoized in two tiers before anything reaches the DOM, and only what's on screen exists there.</title>
+        <defs><marker id="a-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arw" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ao-gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arw on" d="M0,0 L10,5 L0,10 z"/></marker></defs><text class="tag" x="196" y="24">RENDER PATH</text><rect class="box" x="196" y="34" width="248" height="48" rx="7"/><text class="lbl" x="210" y="56.0">Task tree</text><text class="sub" x="210" y="72.0">hierarchical, expand and collapse</text><path class="flow" d="M320,82 V102" marker-end="url(#a-gr)"/><text class="note" x="456" y="98">flattened once, and</text><text class="note" x="456" y="112">rebuilt on expand</text><rect class="box" x="196" y="104" width="248" height="48" rx="7"/><text class="lbl" x="210" y="126.0">Visible-rows array</text><text class="sub" x="210" y="142.0">flat, uniform row height</text><path class="flow" d="M320,152 V172" marker-end="url(#a-gr)"/><text class="note" x="456" y="168">index arithmetic,</text><text class="note" x="456" y="182">not an offset table</text><rect class="box on" x="196" y="174" width="248" height="48" rx="7"/><text class="lbl" x="210" y="196.0">Viewport window</text><text class="sub" x="210" y="212.0">both axes, rows and columns</text><path class="flow" d="M320,222 V242" marker-end="url(#a-gr)"/><text class="note" x="456" y="238">two tiers: task array,</text><text class="note" x="456" y="252">then per cell type</text><rect class="box" x="196" y="244" width="248" height="48" rx="7"/><text class="lbl" x="210" y="266.0">Memoized cells</text><text class="sub" x="210" y="282.0">date, colour and text differ</text><path class="flow" d="M320,292 V312" marker-end="url(#a-gr)"/><rect class="box" x="196" y="314" width="248" height="38" rx="7"/><text class="lbl" x="210" y="337.0">The DOM, only what's on screen</text><text class="note" x="16" y="168">Hierarchy never reaches</text><text class="note" x="16" y="182">the virtualization layer.</text><text class="note" x="16" y="238">Scrolling never touches</text><text class="note" x="16" y="252">the task array, so a scroll</text><text class="note" x="16" y="266">costs no derived work.</text>
+      </svg>
+      <figcaption>The decision that made the rest tractable is the first arrow: resolve the hierarchy once, into a flat list, so the renderer underneath never has to know the tree exists.</figcaption>
+    </figure>
+
+
+    <h2>What the product needed</h2>
+
+    <p>
+      The product needed a grid: a hierarchical, editable table of tasks with an open-ended set of
+      custom columns. An architect on the team had evaluated the options and chosen a commercial
+      grid control. I'd looked at the same product and didn't believe it would hold our core
+      scenarios, which centred on plans running to several thousand rows.
+    </p>
+
+    <p>
+      I raised the objection and lost. He was more senior, and <em>we should build our own grid</em>
+      is close to the worst-sounding proposal an engineer can make. It sounds like not-invented-here
+      dressed up as engineering, and on most teams it's.
+    </p>
+
+    <h2>Why arguing harder wouldn't have worked</h2>
+
+    <p>
+      The hard part was not the technical argument. It was that I'd already been overruled once on
+      opinion, so arguing the same position harder would only have cost credibility. The decision
+      needed to stop being a question of whose judgement to trust.
+    </p>
+
+    <p>
+      There was also a real risk I was wrong. Building a grid is a genuine multi-week commitment, and
+      the honest version of my position was a prediction, not a measurement.
+    </p>
+
+    <h2>The bakeoff</h2>
+
+    <p>
+      I proposed a time-boxed, three-way bakeoff: the commercial grid, an alternative third-party
+      grid, and a one-week internal prototype. One week, capped, judged on agreed metrics against our
+      largest realistic dataset.
+    </p>
+
+    <p>
+      The framing is what got it accepted, and I'd use it again. It was cheap, it was bounded, and
+      it gave the architect a way to be right that cost him nothing. It also committed me: if the data
+      had favoured the commercial option I'd have dropped the objection and become the team's
+      expert in it. The bakeoff was not a device for winning the argument — it was a device for
+      finding out, and I wouldn't have proposed it if I hadn't been willing to lose it.
+    </p>
+
+    <p>
+      We also tried the cheaper path first and wrote down that it failed: layering improvements on top
+      of the commercial grid. It didn't get there. It measured several times slower than the
+      internal prototype across our metrics and needed extreme workarounds for scenarios that were
+      central to the product rather than edge cases.
+    </p>
+
+    <p>
+      The internal prototype won, and not marginally — it was faster by a multiple on that dataset,
+      and it removed the third-party licensing cost entirely.
+    </p>
+
+    <h2>Three weeks to build it</h2>
+
+    <p>
+      Winning the bakeoff meant I now had to deliver it. The target was
+      <strong>the full dataset at roughly ten columns, scrolling smoothly</strong>, in about three weeks.
+      I worked it in four stages, each one aimed at the bottleneck the previous stage exposed.
+    </p>
+
+    <ol>
+      <li>
+        <strong>Viewport-first batch loading.</strong> A user only ever sees about twenty rows, so
+        load and render those first and stream the rest behind them. This is the change that made the
+        grid feel instant regardless of how large the plan was.
+      </li>
+      <li>
+        <strong>Vertical virtualization.</strong> Only rows inside the viewport exist in the DOM. The
+        task tree is flattened once into a visible-rows array, which expand and collapse rebuild; the
+        viewport indexes straight into that array and the cached result is reused. Hierarchy is resolved into a flat list before the renderer sees anything, so the renderer
+        stays dumb. Rows are uniform height, so the index arithmetic is a multiply rather
+        than an offset table. Collapsing a parent doesn't disturb scroll position: the render buffer
+        absorbs the change and the visible window is only recomputed on the next scroll.
+      </li>
+      <li>
+        <strong>Horizontal virtualization.</strong> The harder half, and the one the commercial grid
+        handled worst. Custom columns in our product are unbounded, so the column axis needed the
+        same treatment as the row axis instead of being assumed small.
+      </li>
+      <li>
+        <strong>Cell-level memoization, in two tiers.</strong> Above everything, a memo on the whole
+        task array — every rendered thing derives from it or its subproperties, so an unchanged
+        reference means nothing below it can have changed. Scrolling never touches the task array, so
+        a scroll costs nothing in data-derived work and only the visible window recomputes. Below
+        that, each cell memoizes its rendered output on its own input parameters — the value plus the
+        settings relevant to it — with the key varying by cell type, because a date cell, a
+        dropdown-colour cell and a plain text cell don't take the same inputs.
+      </li>
+    </ol>
+
+    <p class="aside">
+      There's a trade-off in that last tier: editing one task
+      invalidates more than is strictly necessary. With roughly 300 to 500 cells live in the viewport
+      that's one frame of work, and edits are rare compared to scrolling, so it was the right trade.
+      It was made deliberately, not overlooked.
+    </p>
+
+    <h2>How it was measured</h2>
+
+    <p>
+      Chrome DevTools profiling plus performance instrumentation added to the code, measured against
+      the same dataset and the same agreed metrics the bakeoff used — so the production result was
+      comparable to the prototype result rather than a fresh claim.
+    </p>
+
+
+    <h2>What happened after</h2>
+
+    <ul>
+      <li>The target held: the full dataset at the frame-rate target, built in about three weeks.</li>
+      <li>Third-party licensing cost for the grid was eliminated.</li>
+      <li>
+        Three other product teams adopted the component, through a dedicated distribution
+        repository I set up for them to consume it from. That was the part I hadn't planned for: once
+        a component is good enough to be wanted elsewhere, the distribution and versioning story
+        becomes your problem too.
+      </li>
+    </ul>
+
+    <h2>What I'd do differently</h2>
+
+    <p>
+      Raise the experiment earlier. I spent real time arguing from opinion before I thought to propose
+      a way of finding out, and that time bought nothing. It took me far too long to notice the question was decidable at
+      all.
+    </p>
+
+  </article>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><a href="../index.html">← Back to all work</a></p>
+    <p>David Acheson · <a href="mailto:d.c.acheson@gmail.com">d.c.acheson@gmail.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

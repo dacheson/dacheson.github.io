@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight years of accessibility ownership — David Acheson</title>
+<meta name="description" content="Thirty-plus accessibility fixes, a pre-ship gate, and the more useful move: getting the design team to produce every mockup at 200% zoom.">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<main class="wrap">
+
+  <nav class="back"><a href="../index.html">← David Acheson</a></nav>
+
+  <article>
+
+    <h1>Eight years owning accessibility, then moving it upstream</h1>
+
+    <p class="standfirst">
+      I spent years fixing accessibility bugs in a product, which made me good at fixing accessibility
+      bugs. The change that mattered was going to the design team and asking them to stop creating
+      one whole class of them.
+    </p>
+
+    <dl class="factbox">
+      <dt>Where</dt><dd>Enterprise productivity software — three shipping web products</dd>
+      <dt>When</dt><dd>2018–2026, with the brown bags starting in 2017</dd>
+      <dt>Role</dt><dd>Individual contributor. Accessibility ownership wasn't a title — it was work nobody else was doing</dd>
+      <dt>Outcome</dt><dd>A pre-ship gate that lowered the critical-bug escape rate, and a design-time requirement that removed the 200% zoom defect class at source</dd>
+    </dl>
+
+    <figure class="dgm">
+      <svg viewBox="0 0 640 268" role="img" aria-labelledby="dgm-ax">
+        <title id="dgm-ax">Two tracks. On the treadmill, a mockup at 100 percent zoom is built, a late compliance sweep finds bugs, each is fixed one at a time, and the same defect class arrives again next release. Moving it upstream, the mockup is produced at 200 percent zoom and responsive from the start, the build passes a pre-ship gate, and it ships.</title>
+        <defs><marker id="a-ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arw" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ao-ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arw on" d="M0,0 L10,5 L0,10 z"/></marker></defs><text class="tag" x="24" y="26">THE TREADMILL</text><rect class="box" x="24" y="36" width="150" height="44" rx="7"/><text class="lbl" x="38" y="62.0">Mockup at 100%</text><path class="flow" d="M174,58 H194" marker-end="url(#a-ax)"/><rect class="box" x="206" y="36" width="104" height="44" rx="7"/><text class="lbl" x="220" y="62.0">Build</text><path class="flow" d="M310,58 H330" marker-end="url(#a-ax)"/><rect class="box" x="342" y="36" width="150" height="44" rx="7"/><text class="lbl" x="356" y="62.0">Compliance sweep</text><path class="flow" d="M492,58 H512" marker-end="url(#a-ax)"/><rect class="box" x="524" y="36" width="92" height="44" rx="7"/><text class="lbl" x="538" y="62.0">Fix one bug</text><path class="flow dash" d="M570,80 V104 H258 V82" marker-end="url(#a-ax)"/><text class="note" x="286" y="122">and the same defect class arrives again next release</text><text class="tag" x="24" y="168">MOVING IT UPSTREAM</text><rect class="box on" x="24" y="178" width="214" height="48" rx="7"/><text class="lbl" x="38" y="200.0">Mockup at 200%, responsive</text><text class="sub" x="38" y="216.0">part of what a mockup is</text><path class="flow" d="M238,202 H258" marker-end="url(#a-ax)"/><rect class="box" x="270" y="178" width="104" height="48" rx="7"/><text class="lbl" x="284" y="206.0">Build</text><path class="flow" d="M374,202 H394" marker-end="url(#a-ax)"/><rect class="box" x="406" y="178" width="130" height="48" rx="7"/><text class="lbl" x="420" y="200.0">Pre-ship gate</text><text class="sub" x="420" y="216.0">before the sweep</text><path class="flow" d="M536,202 H556" marker-end="url(#a-ax)"/><rect class="box" x="556" y="178" width="60" height="48" rx="7"/><text class="lbl" x="570" y="206.0">Ship</text><text class="note" x="24" y="250">The defect class isn't caught earlier. It's never created.</text>
+      </svg>
+      <figcaption>The top track is what I did for years. The bottom one is what replaced it.</figcaption>
+    </figure>
+
+
+    <h2>How accessibility fails in a long-lived product</h2>
+
+    <p>
+      Accessibility in a large, long-lived product fails in a specific pattern. It's nobody's feature,
+      so it's nobody's deadline. Bugs arrive from a compliance sweep weeks before a release, land on
+      whoever is free, and get fixed one at a time — which means the same defect classes keep arriving
+      release after release, because nothing upstream ever changed.
+    </p>
+
+    <h2>No authority over any of it</h2>
+
+    <p>
+      I'd no authority over any of it. Not over the release process, not over the other feature
+      crews, and certainly not over the design team, whose output was where a significant share of the
+      defects originated. Anything I wanted to change had to be worth someone else's time on its own
+      merits.
+    </p>
+
+    <h2>The fixes, and the gate</h2>
+
+    <p>
+      Thirty-plus accessibility fixes over eight years, across most of the product surface:
+    </p>
+
+    <ul>
+      <li>Success-notification announcements, so a completed action is actually announced rather than only drawn.</li>
+      <li>Screen-reader and ARIA label corrections across the product.</li>
+      <li>High-contrast colour corrections in the grid and the dependency column.</li>
+      <li>Keyboard navigation and focus management.</li>
+      <li>Section-heading semantics in the task detail surface, so it can be navigated by structure.</li>
+      <li>The 200% zoom accessibility design process, below.</li>
+    </ul>
+
+    <p>
+      Alongside the fixes I established a <strong>pre-ship accessibility gate</strong> using
+      Accessibility Insights, so the defects were found before release rather than by the compliance
+      sweep after it. That lowered the critical accessibility bug escape rate.
+    </p>
+
+
+    <h2>Going upstream to the design team</h2>
+
+    <p>
+      The 200% zoom bugs were the clearest case of a defect class with an upstream cause. A mockup is
+      produced at one zoom level, built to match it, and then fails at 200% zoom because the layout was
+      never designed to survive it. Fixing those in code, one at a time, forever, is a treadmill.
+    </p>
+
+    <p>
+      So I went to the UX team and asked them to produce feature mockups <strong>at 200% zoom, with
+      responsive designs, from the start</strong>. Not as a review step at the end — as part of what a
+      mockup is.
+    </p>
+
+    <p class="aside">
+      It worked because it was framed as cheaper for them, and it genuinely was: a responsive mockup
+      produced once at design time replaces a round trip with an engineer per feature, and features
+      reach rollout faster because there's no late accessibility pass to get through. I was asking
+      them to do something that saved them work, which is the only version of this request that gets
+      agreed to by a team that doesn't report to you.
+    </p>
+
+    <p>
+      The same instinct shows up in how I build components. On the frontend rebuild I pushed
+      accessibility-first component design as the standing practice — getting the semantics, focus
+      behaviour and contrast right when the component is written — rather than retrofitting it when a
+      bug arrives. A retrofit is always more expensive and always less complete.
+    </p>
+
+    <h2>Brown bags, and covering the backlog</h2>
+
+    <ul>
+      <li>
+        <strong>Ran accessibility brown bags</strong> from 2017 onward for engineers who had missed the
+        formal training, because the training was a one-time event and the team kept changing.
+      </li>
+      <li>
+        <strong>Covered the accessibility bug backlog</strong> when its usual owner was pulled onto
+        another workstream — triaging, assigning and chasing the urgent ones, which is unglamorous and
+        is the difference between a backlog that closes and one that doesn't.
+      </li>
+      <li>
+        I also pushed for an internal performance symposium in the same period, on the same logic:
+        if the knowledge only lives with the people who already have it, the defect rate is a function
+        of who happens to be on the feature.
+      </li>
+    </ul>
+
+    <h2>What is on the record</h2>
+
+    <p>
+      The fixes themselves are in the product's change history. The gate and the 200% zoom requirement
+      are both recorded in my performance reviews across several cycles, including my manager's own
+      statement of what the design-time change was expected to produce: fewer bugs in that space, and
+      features ready for rollout faster.
+    </p>
+
+
+    <h2>What the eight years actually taught me</h2>
+
+    <p>
+      Most of it wasn't about ARIA. It was that the same bugs kept arriving because nothing
+      upstream had changed, and that the people upstream would happily change it once someone
+      showed them it saved them work. I was slow to work that out. For about five of the eight
+      years I was just the person who fixed the bugs.
+    </p>
+
+  </article>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><a href="../index.html">← Back to all work</a></p>
+    <p>David Acheson · <a href="mailto:d.c.acheson@gmail.com">d.c.acheson@gmail.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

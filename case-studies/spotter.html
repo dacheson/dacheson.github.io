@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotter — David Acheson</title>
+<meta name="description" content="A CLI that discovers UX scenarios in a frontend codebase by static analysis and generates Playwright visual-regression coverage for them.">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<main class="wrap">
+
+  <nav class="back"><a href="../index.html">← David Acheson</a></nav>
+
+  <article>
+
+    <h1>Spotter: visual-regression coverage a coding agent can be held to</h1>
+
+    <p class="standfirst">
+      Visual-regression coverage usually doesn't exist, and the reason isn't that people think it's
+      worthless. It's that writing it's tedious and nobody can hold the whole surface of a UI in
+      their head. Spotter finds the scenarios for you and writes the tests.
+    </p>
+
+    <dl class="factbox">
+      <dt>What</dt><dd>Published command-line tool, TypeScript and Node</dd>
+      <dt>Package</dt><dd><a href="https://www.npmjs.com/package/@dcacheson/spotter">@dcacheson/spotter</a> on npm</dd>
+      <dt>Source</dt><dd><a href="https://github.com/dacheson/spotter">github.com/dacheson/spotter</a></dd>
+      <dt>Role</dt><dd>Sole author — design, implementation, packaging and publishing</dd>
+    </dl>
+
+    <figure class="dgm">
+      <svg viewBox="0 0 640 312" role="img" aria-labelledby="dgm-sp">
+        <title id="dgm-sp">Spotter architecture. A deterministic pipeline runs from the codebase through AST analysis and route discovery to a scenario set and then to Playwright specs. A separate model-assisted branch proposes scenarios, which pass through JSON schema validation and deduplication before joining the scenario set. Nothing from the model branch reaches the run-time path.</title>
+        <defs><marker id="a-sp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arw" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ao-sp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arw on" d="M0,0 L10,5 L0,10 z"/></marker></defs><text class="tag" x="24" y="26">DETERMINISTIC &#183; THE WHOLE RUN TIME</text><text class="tag" x="356" y="26">MODEL-ASSISTED &#183; DISCOVERY ONLY</text><line class="split" x1="330" y1="14" x2="330" y2="300"/><rect class="box" x="24" y="40" width="276" height="48" rx="7"/><text class="lbl" x="38" y="62.0">Codebase</text><text class="sub" x="38" y="78.0">components, pages, routes</text><path class="flow" d="M162,88 V104" marker-end="url(#a-sp)"/><rect class="box" x="24" y="106" width="276" height="54" rx="7"/><text class="lbl" x="38" y="131.0">AST analysis &#183; route discovery</text><text class="sub" x="38" y="147.0">Next.js, Remix, Nuxt, React Router, Vue</text><path class="flow" d="M162,160 V180" marker-end="url(#a-sp)"/><rect class="box on" x="24" y="182" width="276" height="48" rx="7"/><text class="lbl" x="38" y="204.0">Scenario set</text><text class="sub" x="38" y="220.0">every reachable UX scenario</text><path class="flow" d="M162,230 V250" marker-end="url(#a-sp)"/><rect class="box" x="24" y="252" width="276" height="48" rx="7"/><text class="lbl" x="38" y="274.0">Playwright specs + baselines</text><text class="sub" x="38" y="290.0">runs locally and in CI</text><rect class="box" x="356" y="40" width="260" height="48" rx="7"/><text class="lbl" x="370" y="62.0">LLM proposes scenarios</text><text class="sub" x="370" y="78.0">swappable provider abstraction</text><path class="flow" d="M486,88 V104" marker-end="url(#a-sp)"/><rect class="box" x="356" y="106" width="260" height="54" rx="7"/><text class="lbl" x="370" y="131.0">JSON schema validation</text><text class="sub" x="370" y="147.0">a malformed response fails loudly</text><path class="flow" d="M486,160 V180" marker-end="url(#a-sp)"/><rect class="box" x="356" y="182" width="260" height="48" rx="7"/><text class="lbl" x="370" y="204.0">Dedupe + normalise priority</text><text class="sub" x="370" y="220.0">against what static analysis found</text><path class="flow on" d="M356,206 H306" marker-end="url(#ao-sp)"/><text class="note" x="356" y="256">The model suggests and names scenarios.</text><text class="note" x="356" y="272">It never decides whether a test passes,</text><text class="note" x="356" y="288">and it isn't in the loop at run time.</text>
+      </svg>
+      <figcaption>Everything that decides a pass or a fail is on the left. Model suggestions only enter after
+        schema validation and deduplication.</figcaption>
+    </figure>
+
+
+
+    <h2>Why this coverage usually doesn't exist</h2>
+
+    <p>
+      Frontend UX gets built in small pieces. A change lands in one place and silently breaks a
+      scenario three screens away that nobody thought to re-check, and you find out from a customer.
+      Visual-regression testing is the right instrument for that class of defect, and most codebases
+      don't have it, because the cost is all up front and all manual: somebody has to enumerate the
+      scenarios worth capturing and then write a test for each one.
+    </p>
+
+    <h2>Where to draw the line</h2>
+
+    <p>
+      Enumerating the scenarios is the part that actually requires judgement, and it's also the part
+      an LLM is obviously good at. But a test suite whose <em>execution</em> depends on a model is
+      worthless: it has to produce the same answer twice or it can't be a gate. So the design
+      question was where exactly to draw the line between the deterministic part and the model.
+    </p>
+
+    <p>
+      Routing is also not one problem. Where a route lives, and what it's called, differs across
+      every framework, and a tool that only understands one of them isn't useful to anybody who is
+      not already using that one.
+    </p>
+
+    <h2>How it works</h2>
+
+    <p>
+      The design principle matters more than any individual feature:
+      <strong>deterministic execution is the foundation, and the LLM only ever assists with
+      discovery.</strong> It suggests scenarios, names them, and proposes edge cases. It doesn't
+      decide whether a test passes and it isn't in the loop at run time.
+    </p>
+
+    <ul>
+      <li>
+        <strong>Deterministic, AST-based static analysis</strong> of the codebase to find the UX
+        scenarios that are actually reachable, rather than guessing from file names.
+      </li>
+      <li>
+        <strong>Route discovery across Next.js, Remix, Nuxt, React Router and Vue Router</strong>, so
+        the tool works against the frameworks people are really using instead of one reference stack.
+      </li>
+      <li>
+        <strong>Playwright visual-regression test generation</strong> for the discovered scenarios,
+        with both local and CI workflows, so the output is coverage you can run in a pipeline rather
+        than a report you read once.
+      </li>
+      <li>
+        <strong>An LLM-assisted scenario layer with real guardrails</strong>: a provider abstraction
+        so the model is swappable, JSON schema validation on model output so a malformed response
+        fails loudly instead of corrupting the run, deduplication of model suggestions against the
+        scenarios static analysis already found, and a priority normalisation pipeline so the
+        suggestions come back on a consistent scale.
+      </li>
+    </ul>
+
+    <h2>It's public</h2>
+
+    <p>
+      The package is installable from npm and the source is on GitHub, so everything claimed above
+      can be read rather than taken on trust — the framework
+      adapters, the schema validation, the deduplication pass and the provider abstraction are all
+      there to read.
+    </p>
+
+
+    <h2>What it's for</h2>
+
+    <ul>
+      <li>
+        <strong>It catches the regressions you can't hold in your head.</strong> The far-off scenario
+        that broke is found before deployment rather than after.
+      </li>
+      <li>
+        <strong>It removes the cost of writing the tests</strong>, which is the reason this kind of
+        coverage usually doesn't exist at all.
+      </li>
+      <li>
+        <strong>It gives a coding agent a process.</strong> This is the part I'd lead with. An
+        agent can be told to regression-test its own change against a baseline, which is what makes
+        an agent-written UI change reviewable in the first place. Spotter isn't really a test
+        generator; it's a quality gate designed for a workflow where a model wrote the diff.
+      </li>
+    </ul>
+
+    <p>
+      That last point is the same thesis as the
+      <a href="ai-code-review-evals.html">AI code-review eval harness</a>, arrived at from the other
+      end. If a model is going to write a large share of the code, the leverage is in the gates and
+      the measurement around it, not in the generation.
+    </p>
+
+  </article>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><a href="../index.html">← Back to all work</a></p>
+    <p>David Acheson · <a href="mailto:d.c.acheson@gmail.com">d.c.acheson@gmail.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
